@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "oxc", "node", "unicorn"],
+  "categories": {
+    "correctness": "warn",
+    "suspicious": "warn"
+  },
+  "rules": {
+    "no-console": "off",
+    "no-unused-vars": "off"
+  },
+  "ignorePatterns": [
+    ".github/**",
+    "public/**",
+    "coverage/**",
+    ".nyc_output/**",
+    "test/**"
+  ]
+}

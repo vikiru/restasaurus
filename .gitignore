@@ -1,5 +1,8 @@
+*.md
+plans
+experiments/
 todos.md
-.vscode
+
 .astro
 .docusaurus
 build/
@@ -9,11 +12,6 @@ app/scripts/*.json
 logs
 *.log
 
-# Test files (prevent Biome formatting)
-test/
-coverage/
-tests/
-spec/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
@@ -177,8 +175,7 @@ skills-lock.json
 .claude
 .continue
 .trae
-.cline 
-.agent
+.cline
 .amazonq
 .augment
 .clinerules

@@ -1,17 +1,18 @@
 {
-    "$schema": "https://unpkg.com/knip@5/schema.json",
-    "project": [
-        "tsconfig.json"
-    ],
-    "entry": [
-        "app/**/*.{js,mjs,cjs,ts}",
-        "*.{js,mjs,cjs,ts}"
-    ],
-    "ignoreExportsUsedInFile": {
-        "interface": true,
-        "type": true
-    },
-    "tags": [
-        "-lintignore"
-    ]
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "project": [
+    "app/**/*.{js,mjs,cjs,ts,mts,cts}",
+    "test/**/*.{js,mjs,cjs,ts,mts,cts}",
+    "*.{js,mjs,cjs,ts,mts,cts}"
+  ],
+  "entry": [
+    "app/app.js",
+    "app/scripts/{constructDinoNames,retrieveData,postData}.js",
+    "test/test.js"
+  ],
+  "ignoreExportsUsedInFile": {
+    "interface": true,
+    "type": true
+  },
+  "tags": ["-lintignore"]
 }

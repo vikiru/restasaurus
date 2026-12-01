@@ -1,0 +1,26 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 80,
+  "singleQuote": true,
+  "semi": true,
+  "trailingComma": "es5",
+  "arrowParens": "avoid",
+  "ignorePatterns": [
+    ".github/**",
+    "public/**",
+    "coverage/**",
+    ".nyc_output/**",
+    "**/*.md",
+    "pnpm-lock.yaml",
+    "app/scripts/*.json",
+    "test/**"
+  ],
+  "overrides": [
+    {
+      "files": ["package.json"],
+      "options": {
+        "useTabs": true
+      }
+    }
+  ]
+}

@@ -1,36 +1,38 @@
 {
 	"name": "restasaurus",
 	"version": "1.0.1",
-	"description": "A dinosaur REST API built using Express, MongoDB and Mongoose with comprehensive data for almost 1200 dinosaurs.",
 	"private": true,
-	"packageManager": "pnpm@11.20.0",
-	"author": "Visakan Kirubakaran",
+	"description": "A dinosaur REST API built using Express, MongoDB and Mongoose with comprehensive data for almost 1200 dinosaurs.",
+	"keywords": [
+		"API",
+		"Dinosaurs",
+		"Express",
+		"MongoDB",
+		"Mongoose",
+		"REST",
+		"RESTasaurus"
+	],
 	"license": "MIT",
+	"author": "Visakan Kirubakaran",
 	"repository": {
 		"type": "git",
 		"url": "https://github.com/vikiru/restasaurus.git"
 	},
-	"keywords": [
-		"RESTasaurus",
-		"REST",
-		"API",
-		"MongoDB",
-		"Mongoose",
-		"Express",
-		"Dinosaurs"
-	],
 	"main": "./app/app.js",
 	"scripts": {
 		"start": "node .",
 		"dev": "cross-env NODE_ENV=development nodemon ./app/**/*.js",
-		"test": "cross-env NODE_ENV=test nyc --reporter=json-summary --reporter=html --reporter=text mocha test/test.js --exit && open-cli ./coverage/index.html",
-		"lint": "biome lint",
-		"format": "biome check --write",
+		"test": "pnpm test:ci && open-cli ./coverage/index.html",
+		"lint": "oxlint",
+		"format": "oxfmt --write",
 		"retrieveData": "node ./app/scripts/constructDinoNames.js && node ./app/scripts/retrieveData.js",
 		"postData": "node ./app/scripts/postData.js",
 		"make-badges": "istanbul-badges-readme",
 		"postinstall": "lefthook install",
-		"unused": "knip"
+		"unused": "knip",
+		"test:ci": "cross-env NODE_ENV=test nyc --reporter=json-summary --reporter=html --reporter=text mocha test/test.js --exit",
+		"check": "pnpm format:check && pnpm lint",
+		"format:check": "oxfmt --check"
 	},
 	"dependencies": {
 		"@mongodb-js/zstd": "^7.0.0",
@@ -55,7 +57,6 @@
 		"winston": "^3.19.0"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.6.2",
 		"@commitlint/cli": "^20.5.3",
 		"@commitlint/config-conventional": "^20.5.3",
 		"@semantic-release/git": "^10.0.1",
@@ -63,7 +64,6 @@
 		"chai-http": "^5.1.2",
 		"cross-env": "^5.2.1",
 		"esm": "^3.2.25",
-		"husky": "^9.1.7",
 		"istanbul-badges-readme": "^1.9.0",
 		"knip": "^5.88.1",
 		"lefthook": "^2.2.2",
@@ -71,6 +71,8 @@
 		"nodemon": "^3.1.14",
 		"nyc": "^15.1.0",
 		"open-cli": "^8.0.0",
+		"oxfmt": "^0.78.0",
+		"oxlint": "^1.95.0",
 		"proxyquire": "^2.1.3",
 		"semantic-release": "^25.0.9",
 		"sinon": "^21.1.2",
@@ -78,11 +80,8 @@
 		"typescript": "^5.9.3",
 		"vitest": "^4.1.12"
 	},
-	"ignorePatterns": [
-		"./node_modules/**",
-		"./.github/**"
-	],
 	"engines": {
 		"node": "^24.22.1"
-	}
+	},
+	"packageManager": "pnpm@11.20.0"
 }
