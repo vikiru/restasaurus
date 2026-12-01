@@ -1,6 +1,6 @@
 {
 	"name": "restasaurus",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"private": true,
 	"description": "A dinosaur REST API built using Express, MongoDB and Mongoose with comprehensive data for almost 1200 dinosaurs.",
 	"keywords": [
