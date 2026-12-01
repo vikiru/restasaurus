@@ -12,8 +12,8 @@
  <a href="https://github.com/vikiru/restasaurus/blob/main/LICENSE">
   <img src="https://img.shields.io/badge/license-MIT-aqua" alt="MIT License Badge"/>
  </a>
-  <a href="https://biomejs.dev">
-    <img alt="Static Badge" src="https://img.shields.io/badge/Formatted_with-Biome-60a5fa?style=flat&logo=biome">
+  <a href="https://oxc.rs">
+    <img alt="Static Badge" src="https://img.shields.io/badge/Formatted_with-Oxfmt-60a5fa?style=flat">
   </a>
 <br/>
   <a href="https://github.com/vikiru/restasaurus/releases">
@@ -230,7 +230,7 @@ CI:
 
 Dev Tools:
 
-- [Biome](https://biomejs.dev/)
+- [Oxlint and Oxfmt](https://oxc.rs/)
 - [Knip](https://github.com/webpro-nl/knip)
 - [WakaTime](https://wakatime.com/)
 - [MongoDB Compass](https://www.mongodb.com/products/tools/compass)
@@ -364,13 +364,13 @@ pnpm dev
 pnpm test
 ```
 
-4. Lint all files and check if there are any issues, with [Biome](https://biomejs.dev/).
+4. Lint all files and check if there are any issues, with [Oxlint](https://oxc.rs/docs/guide/usage/linter.html).
 
 ```bash
 pnpm lint
 ```
 
-5. Format all files with [Biome](https://biomejs.dev/).
+5. Format all files with [Oxfmt](https://oxc.rs/docs/guide/usage/formatter.html).
 
 ```bash
 pnpm format
