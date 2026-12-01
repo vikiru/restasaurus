@@ -3,12 +3,12 @@ pre-commit:
   jobs:
     - name: Format staged files
       glob: '*.{js,mjs,cjs,ts,mts,cts,json,yaml,yml}'
-      run: 'pnpm format {staged_files}'
+      run: 'pnpm format --no-error-on-unmatched-pattern {staged_files}'
       stage_fixed: true
 
     - name: Lint staged source files
       glob: '*.{js,mjs,cjs,ts,mts,cts}'
-      run: 'pnpm exec oxlint {staged_files}'
+      run: 'pnpm exec oxlint --no-error-on-unmatched-pattern {staged_files}'
 
 commit-msg:
   jobs:
