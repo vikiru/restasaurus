@@ -1,98 +1,80 @@
 ---
-import type { Graph } from "schema-dts";
-import { documentationConfig } from "../../docs.config";
-import {
-	homepageId,
-	homepageLd,
-	personId,
-	personLd,
-	softwareId,
-	softwareLd,
-	webApiLd,
-} from "../../schemas";
-import { metaMap, graphMap } from "@/utils/constructGraph";
-import { getEntry } from "astro:content";
+import type { Graph } from 'schema-dts';
+import { documentationConfig } from '../../docs.config';
+import { homepageId, homepageLd, personId, personLd, softwareId, softwareLd, webApiLd } from '../../schemas';
+import { metaMap, graphMap } from '@/utils/constructGraph';
+import { getEntry } from 'astro:content';
 
 const {
-	site: { siteUrl, base, title: siteTitle, documentationUrl },
-	assets: { logoFileName, themeColor, faviconFileName },
-	project: { keywords, name: projectName },
-	author: { name: authorName },
+  site: { siteUrl, base, title: siteTitle, documentationUrl },
+  assets: { logoFileName, themeColor, faviconFileName },
+  project: { keywords, name: projectName },
+  author: { name: authorName },
 } = documentationConfig;
 
 const logoPath = `${documentationUrl}/${logoFileName}`;
-const keywordsString = keywords.join(", ");
+const keywordsString = keywords.join(', ');
 
 const pathname = Astro.url.pathname;
-const canonical = `${siteUrl}${pathname.endsWith("/") ? pathname.slice(0, -1) : pathname}`;
+const canonical = `${siteUrl}${pathname.endsWith('/') ? pathname.slice(0, -1) : pathname}`;
 
-const normalizedPath = pathname.endsWith("/")
-	? pathname.slice(0, -1)
-	: pathname;
-const entryId =
-	normalizedPath === base ? "/" : normalizedPath.replace(`${base}/`, "");
+const normalizedPath = pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+const entryId = normalizedPath === base ? '/' : normalizedPath.replace(`${base}/`, '');
 
-let entry = await getEntry("docs", entryId);
+let entry = await getEntry('docs', entryId);
 
 const isHome = normalizedPath === base;
-const isApiRoute =
-	pathname.startsWith(`${base}/api/`) || pathname === `${base}/api`;
+const isApiRoute = pathname.startsWith(`${base}/api/`) || pathname === `${base}/api`;
 const isDocs = entry !== undefined && !isHome;
 const is404 = !isDocs && !isHome && !isApiRoute;
 
-let title = is404 ? "404 | Page Not Found" : entry?.data.title;
-let description = is404
-	? "The page you are looking for does not exist."
-	: entry?.data.description;
-let pageId = is404
-	? `${canonical}/#404`
-	: isHome
-		? homepageId
-		: `${canonical}/#article`;
+let title = is404 ? '404 | Page Not Found' : entry?.data.title;
+let description = is404 ? 'The page you are looking for does not exist.' : entry?.data.description;
+let pageId = is404 ? `${canonical}/#404` : isHome ? homepageId : `${canonical}/#article`;
 
 let graphData: any[] = [personLd, softwareLd, webApiLd];
 
 if (isHome) {
-	graphData.push(homepageLd);
+  graphData.push(homepageLd);
 }
 
 if (is404) {
-	graphData.push({
-		"@type": "WebPage",
-		"@id": `${pageId}#404`,
-		url: canonical,
-		name: title,
-		description,
-	});
+  graphData.push({
+    '@type': 'WebPage',
+    '@id': `${pageId}#404`,
+    url: canonical,
+    name: title,
+    description,
+  });
 }
 
 if (isDocs) {
-	graphData.push(homepageLd);
-	graphData.push({
-		"@type": "TechArticle",
-		"@id": `${pageId}`,
-		headline: title,
-		description,
-		author: { "@id": personId },
-		inLanguage: "en",
-		mainEntityOfPage: canonical,
-		url: canonical,
-		image: logoPath,
-		publisher: { "@id": personId },
-		about: { "@id": softwareId },
-		isPartOf: { "@id": homepageId },
-	});
+  graphData.push(homepageLd);
+  graphData.push({
+    '@type': 'TechArticle',
+    '@id': `${pageId}`,
+    headline: title,
+    description,
+    author: { '@id': personId },
+    inLanguage: 'en',
+    mainEntityOfPage: canonical,
+    url: canonical,
+    image: logoPath,
+    publisher: { '@id': personId },
+    about: { '@id': softwareId },
+    isPartOf: { '@id': homepageId },
+  });
 }
 
 let graphLd: Graph = {
-	"@context": "https://schema.org",
-	"@graph": graphData,
+  '@context': 'https://schema.org',
+  '@graph': graphData,
 };
 
 if (isApiRoute) {
-	graphLd = graphMap.get(pathname) || graphLd;
-	title = metaMap.get(pathname)?.title || title;
-	description = metaMap.get(pathname)?.description || description;
+  graphLd = graphMap.get(pathname) || graphLd;
+  title = metaMap.get(pathname)?.title || title;
+  description = metaMap.get(pathname)?.description || description;
 }
 ---
 
@@ -109,15 +91,11 @@ if (isApiRoute) {
 <meta name="theme-color" content={themeColor} />
 <meta name="keywords" content={keywordsString} />
 
-<link
-	rel="icon"
-	type="image/x-icon"
-	href={`${documentationUrl}/${faviconFileName}`}
-/>
+<link rel="icon" type="image/x-icon" href={`${documentationUrl}/${faviconFileName}`} />
 
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:type" content={!isDocs ? "website" : "article"} />
+<meta property="og:type" content={!isDocs ? 'website' : 'article'} />
 <meta property="og:url" content={canonical} />
 <meta property="og:locale" content="en" />
 <meta property="og:site_name" content={siteTitle} />

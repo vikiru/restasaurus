@@ -7,7 +7,7 @@ import starlightThemeRapidePlugin from 'starlight-theme-rapide';
 import { documentationConfig } from './docs.config';
 
 const {
-  site: { title, base, siteUrl, projectDescription, documentationUrl, websiteLastModified },
+  site: { title, base, siteUrl, documentationUrl, websiteLastModified },
   assets: { faviconFileName },
   project: { githubRepo, liveDemoUrl },
 } = documentationConfig;
@@ -23,7 +23,6 @@ export default defineConfig({
   integrations: [
     starlight({
       title,
-      tagline: projectDescription,
       favicon: documentationConfig.assets.faviconFileName,
       logo: {
         src: './public/logo.png',
@@ -73,15 +72,15 @@ export default defineConfig({
             { label: 'Overview', slug: 'endpoints/overview' },
             {
               label: 'General Endpoints',
-              autogenerate: { directory: 'endpoints/general' },
+              items: [{ autogenerate: { directory: 'endpoints/general' } }],
             },
             {
               label: 'Dinosaur Endpoints',
-              autogenerate: { directory: 'endpoints/dinosaurs' },
+              items: [{ autogenerate: { directory: 'endpoints/dinosaurs' } }],
             },
             {
               label: 'Image Endpoints',
-              autogenerate: { directory: 'endpoints/images' },
+              items: [{ autogenerate: { directory: 'endpoints/images' } }],
             },
           ],
         },

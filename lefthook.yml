@@ -5,8 +5,13 @@
 #
 pre-commit:
   jobs:
+    - name: Format staged source files
+      glob: '*.{astro,js,mjs,cjs,ts,mts,cts,jsx,tsx,json,css}'
+      run: pnpm format --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
+
     - name: Lint files with Biome.js
-      glob: "*.{js,mjs,cjs,ts,jsx,tsx}"
+      glob: '*.{js,mjs,cjs,ts,jsx,tsx}'
       run: pnpm lint --colors=off {staged_files}
 
 commit-msg:

@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "astro": true,
+  "printWidth": 120,
+  "singleQuote": true,
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    "**/*.md",
+    "**/*.mdx",
+    "pnpm-lock.yaml",
+    "openapi.yaml",
+    ".github/**",
+    "app/**",
+    "public/**",
+    "src/types/api.d.ts"
+  ]
+}
