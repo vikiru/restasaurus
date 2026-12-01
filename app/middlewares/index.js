@@ -12,9 +12,8 @@ const { env } = require('../config/index');
 const { logger } = require('../config/logger');
 
 const limiter = rateLimit({
-  /* 20 requests every hour */
   windowMs: 60 * 60 * 1000,
-  limit: 20,
+  limit: 40,
   standardHeaders: 'draft-7',
   legacyHeaders: false,
   handler(req, res) {
@@ -25,7 +24,7 @@ const limiter = rateLimit({
     res.setHeader('RateLimit-Reset', timeLeft);
 
     return res.status(429).json({
-      error: `Please wait, you have exceeded your rate limit of 20 requests per hour. You can make another request in ${timeLeft} minutes.`,
+      error: `Please wait, you have exceeded your rate limit of 40 requests per hour. You can make another request in ${timeLeft} minutes.`,
     });
   },
 });

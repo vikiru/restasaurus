@@ -32,7 +32,7 @@ async function returnHome(_req, res) {
   res.status(200).json({
     apiVersion: 'v1',
     apiEndpoints,
-    rateLimit: '20 requests per hour',
+    rateLimit: '40 requests per hour',
     disclaimer:
       'The information within the API is taken directly from Wikipedia, as is and may have been modified since the last time it was retrieved. All images and text belong to their respective authors and attribution is provided accordingly for both.',
   });
