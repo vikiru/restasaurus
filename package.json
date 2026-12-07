@@ -65,7 +65,7 @@
 		"cross-env": "^5.2.1",
 		"esm": "^3.2.25",
 		"istanbul-badges-readme": "^1.9.0",
-		"knip": "^5.88.1",
+		"knip": "^6.49.0",
 		"lefthook": "^2.2.2",
 		"mocha": "^11.8.0",
 		"nodemon": "^3.1.14",
